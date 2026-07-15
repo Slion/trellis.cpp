@@ -235,6 +235,10 @@ add_executable(trellis-cli src/trellis_cli_main.cpp src/trellis_cli.cpp src/trel
 target_link_libraries(trellis-cli PRIVATE trellis_core)
 set_target_properties(trellis-cli PROPERTIES BUILD_RPATH "${GGML_RPATH}")
 
+add_executable(trellis-rmbg src/trellis-rmbg.cpp)
+target_link_libraries(trellis-rmbg PRIVATE trellis_core)
+set_target_properties(trellis-rmbg PROPERTIES BUILD_RPATH "${GGML_RPATH}")
+
 # Resident HTTP server (keeps the process warm; wraps trellis_run).
 find_package(Threads REQUIRED)
 add_executable(post-replay src/post_replay.cpp)
